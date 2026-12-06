@@ -16,6 +16,7 @@ import fi.dy.masa.litematica.render.OverlayRenderer;
 import fi.dy.masa.litematica.selection.Box;
 import fi.dy.masa.malilib.interfaces.IClientTickHandler;
 import fi.dy.masa.malilib.interfaces.IRenderer;
+import fi.dy.masa.malilib.util.GuiUtils;
 import fi.dy.masa.malilib.util.InfoUtils;
 
 /**
@@ -42,7 +43,7 @@ public class PingManager implements IClientTickHandler, IRenderer
         Minecraft mc = Minecraft.getInstance();
 
         // Same as Verve: no pinging while a screen is open
-        if (mc.screen != null || mc.level == null)
+        if (GuiUtils.getCurrentScreen() != null || mc.level == null)
         {
             return;
         }
