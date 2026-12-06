@@ -5,15 +5,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Find project folder
+        run: |
+          F=$(find . -name build.gradle -not -path './.git/*' | head -1)
+          echo "Found: $F"
+          echo "DIR=$(dirname "$F")" >> $GITHUB_ENV
+          ls -la "$(dirname "$F")"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
-      - run: chmod +x gradlew
-      - run: ./gradlew build --stacktrace
+        with:
+          gradle-version: 9.2.0
+      - name: Build
+        working-directory: ${{ env.DIR }}
+        run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: verve-lite-jar
-          path: build/libs/*.jar
+          path: "**/build/libs/*.jar"
