@@ -19,6 +19,7 @@ import fi.dy.masa.malilib.interfaces.IClientTickHandler;
 import fi.dy.masa.malilib.interfaces.IRenderer;
 import fi.dy.masa.malilib.render.RenderUtils;
 import fi.dy.masa.malilib.util.GuiUtils;
+import fi.dy.masa.malilib.util.InfoUtils;
 import fi.dy.masa.malilib.util.data.Color4f;
 
 /**
@@ -82,7 +83,7 @@ public class PingManager implements IClientTickHandler, IRenderer
 
         String text = String.format(Locale.ROOT, "(Verve Lite) You pinged location x%.2f y%.2f z%.2f",
                 loc.x, loc.y, loc.z);
-        mc.player.displayClientMessage(Component.literal(text), false);
+        InfoUtils.sendVanillaMessage(Component.literal(text));
     }
 
     @Override
