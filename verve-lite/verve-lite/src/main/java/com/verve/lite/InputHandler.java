@@ -48,7 +48,7 @@ public class InputHandler implements IKeybindProvider
         }
 
         config.setBooleanValue(! config.getBooleanValue());
-        InfoUtils.printActionbarMessage("Verve Lite: %s = %s", config.getName(), config.getBooleanValue() ? "ON" : "OFF");
+        InfoUtils.printActionbarMessage("Verve Lite: " + config.getName() + " = " + (config.getBooleanValue() ? "ON" : "OFF"));
         return true;
     }
 
