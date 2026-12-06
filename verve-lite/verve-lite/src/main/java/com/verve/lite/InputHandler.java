@@ -1,6 +1,7 @@
 package com.verve.lite;
 
 import fi.dy.masa.malilib.config.options.ConfigBoolean;
+import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.hotkeys.IKeybindManager;
 import fi.dy.masa.malilib.hotkeys.IKeybindProvider;
 import fi.dy.masa.malilib.hotkeys.KeyAction;
@@ -12,6 +13,15 @@ public class InputHandler implements IKeybindProvider
 
     private InputHandler()
     {
+        Configs.Hotkeys.OPEN_CONFIG.getKeybind().setCallback((action, key) -> {
+            if (action == KeyAction.PRESS)
+            {
+                GuiBase.openGui(new VerveLiteConfigGui());
+                return true;
+            }
+            return false;
+        });
+
         Configs.Hotkeys.PING_BLOCK.getKeybind().setCallback((action, key) -> {
             if (action == KeyAction.PRESS)
             {

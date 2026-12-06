@@ -76,6 +76,9 @@ public class Configs implements IConfigHandler
 
     public static class Hotkeys
     {
+        public static final ConfigHotkey OPEN_CONFIG = new ConfigHotkey("openConfig", "V,L",
+                "Opens the Verve Lite settings screen.");
+
         public static final ConfigHotkey PING_BLOCK = new ConfigHotkey("pingBlock", "",
                 "Ping the block you are looking at (highlights it for a while).");
 
@@ -86,6 +89,7 @@ public class Configs implements IConfigHandler
                 "Toggle the autoPurchase option.");
 
         public static final List<ConfigHotkey> HOTKEY_LIST = List.of(
+                OPEN_CONFIG,
                 PING_BLOCK,
                 TOGGLE_CANT_MISS,
                 TOGGLE_AUTO_PURCHASE
@@ -106,6 +110,11 @@ public class Configs implements IConfigHandler
                 ConfigUtils.readConfigBase(root, "Generic", Generic.OPTIONS);
                 ConfigUtils.readConfigBase(root, "Hotkeys", Hotkeys.HOTKEY_LIST);
             }
+        }
+        else
+        {
+            // First launch: write the defaults so the file exists
+            saveToFile();
         }
     }
 
