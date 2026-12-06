@@ -10,13 +10,14 @@ jobs:
           F=$(find . -name build.gradle -not -path './.git/*' | head -1)
           echo "Found: $F"
           echo "DIR=$(dirname "$F")" >> $GITHUB_ENV
+          cat "$(dirname "$F")/gradle.properties"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 9.2.0
+          gradle-version: 9.7.1
           cache-disabled: true
       - name: Build
         working-directory: ${{ env.DIR }}
