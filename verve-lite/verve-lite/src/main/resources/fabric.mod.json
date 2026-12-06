@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "verve_lite",
+	"name": "Verve Lite",
+	"version": "${version}",
+	"description": "Litematica addon: Can't Miss placement, auto buy from /shop, and local block pings.",
+	"authors": [ "TeachMe" ],
+	"license": "LGPL-3.0-only",
+	"icon": "icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [ "com.verve.lite.VerveLite" ]
+	},
+	"mixins": [ "verve_lite.mixins.json" ],
+	"depends": {
+		"fabricloader": ">=0.17.0",
+		"minecraft": "~26.2-",
+		"java": ">=25",
+		"malilib": ">=0.29.7- <0.30.0-",
+		"litematica": ">=0.28.9-"
+	}
+}

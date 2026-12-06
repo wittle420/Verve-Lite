@@ -1,0 +1,34 @@
+plugins {
+	// 26.x is unobfuscated, so it uses the non-remapping Loom plugin id.
+	// If this id does not resolve, copy the plugin line from the fabricmc.net/develop template.
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = 'com.verve.lite'
+base { archivesName = 'verve-lite-fabric-26.2' }
+
+repositories {
+	flatDir { dirs 'libs' }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+	// Compile against the exact jars you supplied (libs/ folder)
+	compileOnly files('libs/litematica-fabric-26.2-0.28.9.jar', 'libs/malilib-fabric-26.2-0.29.7.jar')
+}
+
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 25 }
+
+java {
+	toolchain { languageVersion = JavaLanguageVersion.of(25) }
+	withSourcesJar()
+}
