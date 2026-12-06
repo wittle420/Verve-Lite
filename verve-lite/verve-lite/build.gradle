@@ -10,6 +10,9 @@ base { archivesName = 'verve-lite-fabric-26.2' }
 
 repositories {
 	flatDir { dirs 'libs' }
+	mavenCentral()
+	maven { url = 'https://libraries.minecraft.net/' }
+	maven { url = 'https://maven.fabricmc.net/' }
 }
 
 dependencies {
