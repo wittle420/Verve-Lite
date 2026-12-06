@@ -1,6 +1,4 @@
 plugins {
-	// 26.x is unobfuscated, so it uses the non-remapping Loom plugin id.
-	// If this id does not resolve, copy the plugin line from the fabricmc.net/develop template.
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
@@ -9,7 +7,6 @@ group = 'com.verve.lite'
 base { archivesName = 'verve-lite-fabric-26.2' }
 
 repositories {
-	flatDir { dirs 'libs' }
 	mavenCentral()
 	maven { url = 'https://libraries.minecraft.net/' }
 	maven { url = 'https://maven.fabricmc.net/' }
