@@ -15,7 +15,6 @@ repositories {
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
 	// Compile against the exact jars you supplied (libs/ folder)
 	compileOnly files('libs/litematica-fabric-26.2-0.28.9.jar', 'libs/malilib-fabric-26.2-0.29.7.jar')
