@@ -7,7 +7,7 @@ import fi.dy.masa.malilib.gui.GuiConfigsBase;
 
 /**
  * In-game settings screen (same style as Litematica's). Open it from
- * Mod Menu / malilib's config list, or with the openConfig hotkey (default V + L).
+ * Mod Menu / malilib's config list, or with the openConfig hotkey (default U).
  */
 public class VerveLiteConfigGui extends GuiConfigsBase
 {

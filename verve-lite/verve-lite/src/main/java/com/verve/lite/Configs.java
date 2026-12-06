@@ -76,13 +76,13 @@ public class Configs implements IConfigHandler
 
     public static class Hotkeys
     {
-        public static final ConfigHotkey OPEN_CONFIG = new ConfigHotkey("openConfig", "V,L",
+        public static final ConfigHotkey OPEN_CONFIG = new ConfigHotkey("openConfig", "U",
                 "Opens the Verve Lite settings screen.");
 
-        public static final ConfigHotkey PING_BLOCK = new ConfigHotkey("pingBlock", "",
+        public static final ConfigHotkey PING_BLOCK = new ConfigHotkey("pingBlock", "LEFT",
                 "Ping the block you are looking at (highlights it for a while).");
 
-        public static final ConfigHotkey TOGGLE_CANT_MISS = new ConfigHotkey("toggleCantMiss", "",
+        public static final ConfigHotkey TOGGLE_CANT_MISS = new ConfigHotkey("toggleCantMiss", "LEFT_BRACKET",
                 "Toggle the cantMiss option.");
 
         public static final ConfigHotkey TOGGLE_AUTO_PURCHASE = new ConfigHotkey("toggleAutoPurchase", "",
