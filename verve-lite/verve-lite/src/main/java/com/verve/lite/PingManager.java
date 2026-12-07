@@ -68,7 +68,7 @@ public class PingManager implements IClientTickHandler, IRenderer
         long expiresAt = now + Configs.Generic.PING_DURATION_SECONDS.getIntegerValue() * 1000L;
 
         this.pings.clear(); // one ping at a time
-        this.pings.add(new Ping(pos.x, pos.y + 0.17, pos.z, alongX, expiresAt));
+        this.pings.add(new Ping(pos.x, mc.player.getEyeY(), pos.z, alongX, expiresAt));
         this.lastPingTime = now;
 
         String text = String.format(Locale.ROOT, "(Verve Lite) You pinged location x%.2f y%.2f z%.2f",
