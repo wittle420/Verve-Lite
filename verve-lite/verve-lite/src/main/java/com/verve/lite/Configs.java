@@ -58,9 +58,6 @@ public class Configs implements IConfigHandler
         public static final ConfigInteger PING_DURATION_SECONDS = new ConfigInteger("pingDurationSeconds", 15, 1, 600,
                 "How long a ping stays visible.");
 
-        public static final ConfigInteger PING_RANGE = new ConfigInteger("pingRange", 256, 8, 1024,
-                "How far a ping reaches when you are not aiming at a block (in blocks).");
-
         public static final ConfigInteger PING_COOLDOWN_SECONDS = new ConfigInteger("pingCooldownSeconds", 5, 0, 60,
                 "Minimum time between two pings.");
 
@@ -73,7 +70,6 @@ public class Configs implements IConfigHandler
                 SHOP_COMMAND,
                 PURCHASE_DELAY_MS,
                 PING_DURATION_SECONDS,
-                PING_RANGE,
                 PING_COOLDOWN_SECONDS
         );
     }
